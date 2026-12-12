@@ -17,7 +17,7 @@ $promos = [
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Nova Play — gaming entertainment news, featured titles and promotional content.">
+<meta name="description" content="Discover gaming entertainment updates, featured titles and promotional highlights from Nova Play."><meta name="theme-color" content="#080b16"><meta property="og:type" content="website"><meta property="og:title" content="Nova Play | Gaming Entertainment"><meta property="og:description" content="Discover featured gaming content, updates and entertainment highlights."><meta name="robots" content="index,follow">
 <title>Nova Play | Gaming Entertainment</title>
 <link rel="stylesheet" href="/assets/style.css">
 </head>
