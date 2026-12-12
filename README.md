@@ -1,23 +1,27 @@
 # Nova Play
 
-Responsive PHP promotional website for Nova Play, deployed as a public content/marketing site.
+Responsive PHP 8.3 / Apache promotional website for Nova Play.
 
-## Runtime and deployment
-- PHP 8.3 with Apache; Dockerfile included.
-- Railway service listens on container port 80.
-- Health check endpoint: `/health.php`.
-- Public service URL: Railway-generated `*.up.railway.app` domain.
+## Current deployment
+- GitHub source: `raymartm805-boop/nova-play-website`
+- Railway project: `Nova Play`
+- Production service listens on container port 80.
+- Health endpoint: `/health.php`.
 
-## Website features
+## Included
 - Responsive landing page and mobile navigation.
-- Searchable/filterable illustrative game catalogue.
-- Game information popups.
-- Promotional highlights, contact section, privacy notice and terms.
-- Basic security headers and hidden-file/index protections.
+- Search and category filtering for the illustrative catalogue.
+- Accessible game information dialogs, keyboard Escape handling and reduced-motion support.
+- Promotional highlights, About, Contact, Privacy and Terms pages.
+- Basic security headers, hidden-file protections and health endpoint.
+- Open Graph metadata and mobile theme color.
 
-## Important scope limits
-This is a promotional/content website only. The game names and descriptions are illustrative placeholders, not live provider integrations. It does not implement player registration, wagering, deposits, withdrawals, payment processing, or real-money gaming.
+## Important limitations — not yet production launch ready
+- Catalogue entries are illustrative placeholders, not live games or provider integrations.
+- There is no administrator dashboard, user database, persistent content editor, contact form backend, or payment/wagering functionality.
+- The Privacy and Terms pages are starter templates. They require the actual operator's legal identity, contact information, data retention details, processors, privacy rights and dispute process before launch.
+- Custom domain `novagaming.ph` is attached in Railway, but DNS ownership verification and SSL issuance are pending.
+- A successful Railway build/deploy does not by itself prove every public route has passed external browser testing.
 
-There is currently no administrator dashboard or persistent content editor. Do not advertise those features as available. Add an admin system only after provisioning persistent storage and configuring strong credentials, CSRF protection, login rate limiting, audit logging and backups.
-
-Before public launch, verify the operator/affiliate classification and required authorizations with PAGCOR and qualified Philippine counsel. Do not add real-money functionality without the required approvals.
+## Compliance and security
+This deployment is promotional/content-only. It does not implement player registration, wagering, deposits, withdrawals, payment processing, or real-money gaming. Do not add these functions without written regulatory classification and required authorizations. Confirm the operator/affiliate classification with PAGCOR and qualified Philippine counsel before commercial launch.
