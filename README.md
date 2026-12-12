@@ -1,13 +1,23 @@
 # Nova Play
 
-Responsive PHP promotional website for Nova Play.
+Responsive PHP promotional website for Nova Play, deployed as a public content/marketing site.
 
-## Deploy
-- Runtime: PHP 8.3 with Apache (Dockerfile included).
-- Railway can build this repository using the Dockerfile.
-- Set the service's public HTTP port to 80 if the platform asks for a port.
+## Runtime and deployment
+- PHP 8.3 with Apache; Dockerfile included.
+- Railway service listens on container port 80.
+- Health check endpoint: `/health.php`.
+- Public service URL: Railway-generated `*.up.railway.app` domain.
 
-## Scope and limitations
-This is a promotional/content website only. It contains illustrative sample game titles and descriptions. It does not implement player accounts, wagering, deposits, withdrawals, payment processing, or live game-provider integrations. Replace placeholder content only with authorized materials and verified provider information.
+## Website features
+- Responsive landing page and mobile navigation.
+- Searchable/filterable illustrative game catalogue.
+- Game information popups.
+- Promotional highlights, contact section, privacy notice and terms.
+- Basic security headers and hidden-file/index protections.
 
-Before public launch, configure a custom domain with HTTPS, add monitoring and backups as appropriate, and obtain the required regulatory classification/authorizations for any regulated gaming activity. Do not enable real-money functionality without the necessary approvals.
+## Important scope limits
+This is a promotional/content website only. The game names and descriptions are illustrative placeholders, not live provider integrations. It does not implement player registration, wagering, deposits, withdrawals, payment processing, or real-money gaming.
+
+There is currently no administrator dashboard or persistent content editor. Do not advertise those features as available. Add an admin system only after provisioning persistent storage and configuring strong credentials, CSRF protection, login rate limiting, audit logging and backups.
+
+Before public launch, verify the operator/affiliate classification and required authorizations with PAGCOR and qualified Philippine counsel. Do not add real-money functionality without the required approvals.
