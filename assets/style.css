@@ -69,3 +69,74 @@ body{background:radial-gradient(ellipse at 50% -15%,#44351c55,transparent 42%),#
 .lobby-notice strong{color:#f0d99a}
 footer{border-color:#3d3323}
 @media(max-width:800px){.topbar nav{background:#101217;border-color:#4a3c27}}
+
+
+/* Mobile-first Nova Play app shell */
+.nova-app{min-height:100vh;background:#1b1d20;color:#f7f7f7;padding-bottom:94px;font-family:'DM Sans',Arial,sans-serif}
+.app-header{height:76px;position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#202329;border-bottom:1px solid #ffffff0b}
+.app-brand{display:flex;align-items:center;gap:9px;font:700 22px 'Space Grotesk',sans-serif;letter-spacing:-.5px}
+.app-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#f2d77e,#c28c37);color:#201709;font-weight:800;font-size:23px}
+.app-brand>span:last-child>span{color:#e6c65f}
+.header-tools{display:flex;align-items:center;gap:9px}
+.balance-pill{display:flex;align-items:center;gap:7px;background:#30343d;border-radius:28px;padding:9px 12px;font-weight:700}
+.balance-pill b{display:grid;place-items:center;background:#e8bf42;color:#201708;border-radius:50%;width:25px;height:25px}
+.balance-pill small{color:#aeb4bd}
+.deposit-cta,.gold-button{border:0;border-radius:28px;padding:12px 18px;background:linear-gradient(100deg,#fff04b,#e9b82c);color:#17150b;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.chat-btn{width:43px;height:43px;border:0;border-radius:50%;background:#30343d;color:#fff;font-weight:900;font-size:18px}
+.app-main{max-width:760px;margin:0 auto;min-height:calc(100vh - 170px)}
+.promo-banner{margin:16px 18px 20px;min-height:210px;border-radius:24px;padding:26px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;background:radial-gradient(circle at 85% 25%,#8d642d 0,transparent 30%),linear-gradient(120deg,#162d24,#17221e 55%,#49341c);border:1px solid #bba15a66}
+.home-banner h1{font-size:clamp(32px,8vw,48px);line-height:1.03;letter-spacing:-1px;margin:10px 0}
+.home-banner h1 em,.checkin-card h2 em{font-style:normal;color:#f6d64b}
+.home-banner p{max-width:250px;color:#d3d4ce;font-size:13px;line-height:1.55;margin:10px 0 16px}
+.mini-label,.promo-banner small{font-size:10px;letter-spacing:1.7px;color:#f4d56e;font-weight:800}
+.banner-orb{width:115px;height:115px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:72px;color:#f6db84;background:radial-gradient(circle at 30% 25%,#fff1b7,#b78736 55%,#3a2916);box-shadow:0 0 50px #e6b84966}
+.promo-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 18px}
+.strip-card{min-height:85px;padding:12px;border-radius:15px;display:flex;flex-direction:column;gap:5px;background:linear-gradient(135deg,#662b28,#241b20);border:1px solid #e1b75b55}
+.strip-1{background:linear-gradient(135deg,#5b431d,#252018)}.strip-2{background:linear-gradient(135deg,#39265f,#201c35)}
+.strip-card small{font-size:8px;color:#f2d77e;letter-spacing:1px}.strip-card strong{font-size:13px;line-height:1.15}.strip-card span{font-size:9px;color:#ddd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.app-section{padding:22px 18px 8px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-title h1,.section-title h2,.page-heading h1{font-size:26px;letter-spacing:-.7px}.section-title a{font-size:12px;color:#e5c64f}
+.game-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini-game{height:92px;border-radius:13px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#704f29,#242a26);border:1px solid #ffffff20;overflow:hidden}
+.mini-game span{font-size:26px;color:#f9df8c}.mini-game b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-tone-1{background:linear-gradient(145deg,#234d51,#20252c)}.game-tone-2{background:linear-gradient(145deg,#70452a,#25201c)}.game-tone-3{background:linear-gradient(145deg,#63334b,#24212a)}.game-tone-4{background:linear-gradient(145deg,#4a5c2e,#1d2720)}.game-tone-5{background:linear-gradient(145deg,#35466e,#20232d)}
+.category-row{display:flex;gap:13px;overflow-x:auto;padding:4px 0 18px;scrollbar-width:none}.category-row::-webkit-scrollbar{display:none}
+.category-chip{flex:none;border:0;background:#2b2e36;color:#d2d5dc;border-radius:28px;padding:11px 15px;display:flex;align-items:center;gap:8px;font-size:13px;text-decoration:none}
+.category-chip.active{background:#fff04b;color:#1a1a14}.category-chip b{font-size:12px}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.feature-game{min-width:0;position:relative;padding:10px;border-radius:17px;border:1px solid #737780;background:#282b32;display:flex;flex-direction:column;gap:7px;color:#fff;overflow:hidden}
+.feature-art{height:112px;border-radius:12px;background:radial-gradient(circle at 50% 35%,#d9b45e,#533c1f 65%,#171a1d);display:grid;place-items:center;font-size:60px;color:#ffe49b;text-shadow:0 4px 20px #000}
+.feature-game strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.feature-game small{font-size:11px;color:#aeb4c0}
+.hot-tag{position:absolute;top:7px;left:7px;z-index:1;background:#e77b31;color:white;padding:4px 8px;border-radius:8px;font-size:10px;font-weight:800}
+.app-note{font-size:11px;line-height:1.6;color:#aeb3bd;background:#24272e;padding:12px 14px;border-radius:12px;margin:16px 0}
+.bottom-nav{position:fixed;z-index:9;left:0;right:0;bottom:0;min-height:82px;padding:10px 8px max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(180deg,#0e2b20,#06331f);border-top:3px solid #dce9ec;border-radius:24px 24px 0 0;box-shadow:0 -8px 28px #0008}
+.bottom-nav a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:#fff;text-decoration:none;font-size:11px}.bottom-nav a span{font-size:22px;line-height:1.1}.bottom-nav a b{font-size:11px}.bottom-nav a.active{color:#fff04b}
+.page-heading{padding:22px 20px 12px}.page-heading small{display:block;color:#9ea4b0;margin-top:5px}
+.rewards-page{padding-top:14px}.vip-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 18px 18px}
+.vip-card,.backpack-card{border-radius:22px;padding:18px;min-height:118px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:linear-gradient(120deg,#8c36b4,#bd4fd0);color:white}
+.backpack-card{background:linear-gradient(120deg,#d6c925,#fff044);color:#222}
+.vip-card small,.backpack-card small{font-size:10px;font-weight:800;letter-spacing:1px}.vip-card strong{font-size:34px}.vip-card span,.backpack-card span{font-size:10px;opacity:.85}.backpack-card strong{font-size:19px}
+.vip-pill{background:#493c72;color:#f2dc83;border-radius:20px;padding:8px 12px;font-size:10px;font-weight:800}
+.checkin-card{margin:0 18px 18px;padding:23px 18px;border-radius:24px;background:radial-gradient(circle at 50% 0,#3b397e,#1a1d59 65%,#172b50);border:1px solid #7771bb;box-shadow:inset 0 0 45px #15154b}
+.checkin-card>small{color:#f5d96a;font-weight:800;letter-spacing:2px}.checkin-card h2{font-size:30px;margin:10px 0}.checkin-card p{font-size:12px;color:#d1d2ed}
+.reward-days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:24px 0 16px}.reward-days div{display:flex;flex-direction:column;align-items:center;gap:8px}.reward-days span{font-size:27px}.reward-days b{font-size:10px;color:#eee}
+.progress-line{height:9px;border-radius:20px;background:#55539b;overflow:hidden}.progress-line span{display:block;width:38%;height:100%;background:linear-gradient(90deg,#f6d95b,#ffae42);border-radius:20px}
+.preview-message{background:#3c398a;padding:12px;border-radius:20px;text-align:center;line-height:1.5}
+.outline-button{display:block;margin:12px auto 0;padding:10px 24px;border-radius:24px;background:#29286a;color:white;border:1px solid #8b88ce}
+.task-card{margin:0 18px 18px;padding:18px;border-radius:20px;background:#292c34;display:flex;align-items:center;gap:14px}.task-card>span:first-child{font-size:28px}.task-card>span:last-child{margin-left:auto}.task-card p{font-size:11px;color:#adb3bf;margin:5px 0 0}
+.wallet-page{padding-bottom:20px}.wallet-page .page-heading{text-align:center;border-bottom:1px solid #34373e}
+.wallet-balance{margin:18px 18px 0;padding:18px;border-radius:18px;background:#292c34;display:flex;flex-direction:column;gap:5px}.wallet-balance small{color:#aeb4bf}.wallet-balance strong{font-size:36px}.wallet-balance span{font-size:11px;color:#aeb4bf}
+.wallet-tabs{display:grid;grid-template-columns:1fr 1fr;margin:12px 18px 0;background:#292c34;border-radius:16px;padding:5px}.wallet-tabs button{border:0;background:transparent;color:#aeb4bf;padding:13px;font-weight:800;border-radius:12px}.wallet-tabs .selected{background:#424958;color:white}
+.wallet-form{padding:20px 18px}.wallet-form h2{font-size:19px;margin:8px 0 14px}.payment-methods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px}.payment-methods button{min-width:0;min-height:68px;border:1px solid transparent;border-radius:15px;background:#292d36;color:#fff;font-size:11px;font-weight:700;padding:8px 4px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px}.payment-methods button span{width:27px;height:27px;border-radius:8px;background:#1679d5;display:grid;place-items:center;font-size:10px}.payment-methods button.selected{background:#fff04b;color:#18180e}
+.amount-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.amount-grid button{min-height:66px;border:0;border-radius:16px;background:#292d36;color:white;font-size:19px;font-weight:800}.amount-grid button.selected{background:#fff04b;color:#19180d}
+.amount-input{height:62px;border:1px solid #696d75;border-radius:14px;display:flex;align-items:center;gap:12px;padding:0 18px;margin:18px 0;color:white;font-size:22px}.amount-input input{width:100%;border:0;outline:0;background:transparent;color:white;font:inherit;font-size:15px}
+.gold-button.full{width:100%;margin-top:8px}
+.games-page{padding-top:20px}.live-pill{font-size:11px;color:#52ce83;background:#183b2d;border-radius:18px;padding:8px 11px}
+.game-search{display:flex;align-items:center;gap:10px;margin:18px 0;padding:15px;border-radius:14px;background:#292d36;color:#b8c0ce;font-size:23px}.game-search input{width:100%;border:0;outline:0;background:transparent;color:#fff;font-size:15px}
+.game-categories{margin-bottom:5px}.game-categories button{font-weight:700}.game-info-button{border:1px solid #6d727c;border-radius:20px;background:#20242b;color:#f2d66c;padding:8px 10px;font-size:11px}
+.games-grid .feature-art{height:125px}
+.account-page{padding-bottom:20px}.profile-card{margin:10px 18px 20px;padding:20px;border-radius:20px;background:#292c34;display:flex;align-items:center;gap:14px}.avatar{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f3cb69,#a86d2b);font-size:28px;font-weight:900;color:#261b0d}.profile-card p{margin:5px 0 0;color:#aeb4bf;font-size:11px}.profile-card .vip-pill{margin-left:auto}
+.account-shortcuts{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 12px 18px}.account-shortcuts button{border:0;background:transparent;color:#d5d8de;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:9px}.account-shortcuts button span{font-size:24px;color:#fff}
+.account-panel{margin:0 18px 14px;padding:20px;border-radius:18px;background:#292c34;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.account-panel small{display:block;color:#aeb4bf}.account-panel strong{display:block;font-size:29px;margin-top:6px}.account-panel p{width:100%;font-size:11px;color:#adb3bf;margin:0}
+.info-modal{position:fixed;inset:0;z-index:20;background:#000b;display:grid;place-items:center;padding:20px}.info-modal[hidden]{display:none}.info-dialog{position:relative;width:min(420px,100%);padding:26px;border-radius:20px;background:#292d36;border:1px solid #686d77}.info-dialog h2{font-size:22px}.info-dialog p{color:#d1d4dc;line-height:1.6;font-size:14px}.close-info{position:absolute;right:12px;top:8px;background:none;border:0;color:white;font-size:28px}
+@media(min-width:760px){.app-main{max-width:620px}.bottom-nav{left:calc(50% - 310px);right:calc(50% - 310px);border-radius:22px 22px 0 0}.app-header{padding-left:max(22px,calc((100% - 620px)/2));padding-right:max(22px,calc((100% - 620px)/2))}}
+@media(max-width:390px){.app-header{padding:0 12px}.app-brand{font-size:18px}.balance-pill{font-size:12px;padding:7px}.deposit-cta{padding:10px 12px;font-size:12px}.chat-btn{width:37px;height:37px}.payment-methods{gap:5px}.payment-methods button{font-size:10px}.amount-grid button{font-size:16px}.feature-art{height:96px}}
