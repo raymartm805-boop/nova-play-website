@@ -1,7 +1,10 @@
 FROM php:8.3-apache
-RUN a2enmod rewrite headers \
+RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev \
+ && docker-php-ext-install pdo_pgsql \
+ && a2enmod rewrite headers \
  && printf 'ServerTokens Prod\nServerSignature Off\n' > /etc/apache2/conf-available/security-hardening.conf \
- && a2enconf security-hardening
+ && a2enconf security-hardening \
+ && rm -rf /var/lib/apt/lists/*
 COPY . /var/www/html/
 RUN chown -R www-data:www-data /var/www/html \
  && find /var/www/html -type d -exec chmod 755 {} \; \
