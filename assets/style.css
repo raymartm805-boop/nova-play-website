@@ -39,3 +39,33 @@ button{font:inherit}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Nova Play casino-style lobby preparation — no wagering or provider game launch */
+:root{--bg:#080a10;--panel:#11151d;--panel2:#191f2a;--accent:#d8b66a;--cyan:#f0d99a;--line:#34302a}
+body{background:radial-gradient(ellipse at 50% -15%,#44351c55,transparent 42%),#080a10}
+.topbar{background:#090b10ee;border-bottom-color:#b99a5633}
+.brand-mark{background:linear-gradient(135deg,#f1d68d,#9d7530);color:#17120a;box-shadow:0 0 24px #d8b66a33}
+.brand-light,h1 span,h2 span{background:linear-gradient(90deg,#f4dda0,#bd9143);background-clip:text;color:transparent}
+.eyebrow,.category,.promo-number{color:#dfbd70}
+.nav-cta{border-color:#c9a75d88}
+.hero{background:radial-gradient(ellipse at 75% 45%,#76551f44,transparent 42%),linear-gradient(115deg,#11130f,#090b10)}
+.planet{background:radial-gradient(circle at 30% 25%,#fff2c7,#d7ae59 35%,#725020 72%,#21180d);box-shadow:0 0 100px #c89c4d55,inset -25px -25px 50px #080b1677}
+.orbit{border-color:#d8b66a88}.orbit-two{border-color:#f0d99a66}
+.ticker{border-color:#4a3d27;color:#e5c77e;background:#0d0e10}
+.btn.primary{background:linear-gradient(100deg,#f0d99a,#b88a3c);color:#17120a}
+.game-card{background:linear-gradient(155deg,#171a20,#0e1117);border-color:#4a3c27}
+.game-card:hover{border-color:#d8b66a99;box-shadow:0 12px 36px #0008}
+.game-art{background:radial-gradient(circle at 50% 45%,#b58a3f99,#49351b 42%,#17130e 75%)}
+.art-1{background:radial-gradient(circle at 50%,#7a9a8a88,#244c43,#101a18)}
+.art-2{background:radial-gradient(circle at 50%,#f0ca7b99,#74411c,#1b1521)}
+.art-3{background:radial-gradient(circle at 50%,#d68b9a88,#682b46,#1c1820)}
+.art-4{background:radial-gradient(circle at 50%,#a6b87d88,#425329,#121b17)}
+.art-5{background:radial-gradient(circle at 50%,#9aa7c788,#293d5b,#151a22)}
+.tag{border-color:#d8b66a55;color:#f1d99c}
+.info-btn{border-color:#8d713d;color:#f0d99a}
+.promo-section{background:#0d1015}.promo-card{background:linear-gradient(145deg,#1a1b1b,#101217);border-color:#4a3c27}
+.lobby-notice{margin:24px 0 0;padding:17px 20px;border:1px solid #8c6b36;border-left:4px solid #d8b66a;border-radius:10px;background:#1a160f;color:#d6c7a3;font-size:13px;line-height:1.7}
+.lobby-notice strong{color:#f0d99a}
+footer{border-color:#3d3323}
+@media(max-width:800px){.topbar nav{background:#101217;border-color:#4a3c27}}
