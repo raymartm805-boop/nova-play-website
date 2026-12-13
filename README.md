@@ -1,27 +1,43 @@
 # Nova Play
 
-Responsive PHP 8.3 / Apache promotional website for Nova Play.
+Responsive PHP 8.3 / Apache promotional website for Nova Play, deployed on Railway.
 
-## Current deployment
+## Production infrastructure
 - GitHub source: `raymartm805-boop/nova-play-website`
 - Railway project: `Nova Play`
-- Production service listens on container port 80.
-- Health endpoint: `/health.php`.
+- Production app service: `nova-play-website`
+- Database: Railway-managed PostgreSQL 18
+- App health endpoint: `/health.php`
+- Railway service URL: `https://nova-play-website-production.up.railway.app`
+- Intended custom domain: `https://novagaming.ph`
 
-## Included
-- Responsive landing page and mobile navigation.
-- Search and category filtering for the illustrative catalogue.
-- Accessible game information dialogs, keyboard Escape handling and reduced-motion support.
-- Promotional highlights, About, Contact, Privacy and Terms pages.
-- Basic security headers, hidden-file protections and health endpoint.
-- Open Graph metadata and mobile theme color.
+## Features
+- Responsive public landing page with mobile navigation.
+- PostgreSQL-backed game catalogue and promotions.
+- Search and category filters for public game listings.
+- Accessible game-information dialogs.
+- Administrator setup, login and logout.
+- Admin content management for games and promotions.
+- CSRF protection, session regeneration, password hashing and login throttling.
+- Basic security headers, private library-path blocking, health endpoint and search metadata.
+- Privacy and Terms starter notices that explicitly list operator completion requirements.
 
-## Important limitations — not yet production launch ready
-- Catalogue entries are illustrative placeholders, not live games or provider integrations.
-- There is no administrator dashboard, user database, persistent content editor, contact form backend, or payment/wagering functionality.
-- The Privacy and Terms pages are starter templates. They require the actual operator's legal identity, contact information, data retention details, processors, privacy rights and dispute process before launch.
-- Custom domain `novagaming.ph` is attached in Railway, but DNS ownership verification and SSL issuance are pending.
-- A successful Railway build/deploy does not by itself prove every public route has passed external browser testing.
+## First administrator setup
+1. Open `/admin/setup.php` on the deployed website.
+2. Create the first administrator using an email address and a unique password of at least 12 characters.
+3. Setup closes automatically once the first administrator account is created.
+4. Use `/admin/login.php` for subsequent sign-ins.
+5. Keep the password private. There is no public visitor registration.
 
-## Compliance and security
-This deployment is promotional/content-only. It does not implement player registration, wagering, deposits, withdrawals, payment processing, or real-money gaming. Do not add these functions without written regulatory classification and required authorizations. Confirm the operator/affiliate classification with PAGCOR and qualified Philippine counsel before commercial launch.
+## Database
+The app reads `DATABASE_URL` from Railway. Railway PostgreSQL schema is initialized automatically by `lib/bootstrap.php` on the first request. The initial catalogue and promotions are sample content; replace them in the admin dashboard with content you are authorized to publish.
+
+## Scope and launch requirements
+This is a promotional/content-only website. It does not implement player registration, wagering, deposits, withdrawals, payment processing, or real-money gaming. Do not add those functions without written regulatory classification and required authorizations.
+
+Before commercial launch:
+- Set the DNS records Railway displays for `novagaming.ph` at the domain registrar and wait for Railway ownership verification and TLS issuance.
+- Confirm the registered operator identity, business address, contact details and applicable Philippine regulatory classification.
+- Complete Privacy and Terms with the actual operator, contact, retention and dispute information, reviewed by qualified Philippine counsel.
+- Replace illustrative catalogue entries with accurate, authorized provider/content information.
+- Test all public and admin routes on the final custom domain and verify HTTPS.
