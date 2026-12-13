@@ -31,11 +31,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
             $hash = password_hash($password, PASSWORD_DEFAULT);
-            $stmt = $pdo->prepare("INSERT INTO admin_users (email, password_hash) VALUES (?, ?)");
+            $stmt = $pdo->prepare("INSERT INTO admin_users (email, password_hash) VALUES (?, ?) RETURNING id");
             $stmt->execute([$email, $hash]);
+            $newAdminId = (int)$stmt->fetchColumn();
             $pdo->commit();
             session_regenerate_id(true);
-            $_SESSION['admin_id'] = (int)$pdo->lastInsertId();
+            $_SESSION['admin_id'] = $newAdminId;
             $_SESSION['admin_email'] = $email;
             $_SESSION['csrf'] = bin2hex(random_bytes(32));
             header('Location: /admin/');
