@@ -9,6 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev \
  && rm -rf /var/lib/apt/lists/*
 ENV PORT=8080
 COPY . /var/www/html/
+RUN find /var/www/html -type f -name '*.php' -print0 | xargs -0 -n1 php -l
 RUN chown -R www-data:www-data /var/www/html \
  && find /var/www/html -type d -exec chmod 755 {} \; \
  && find /var/www/html -type f -exec chmod 644 {} \;
