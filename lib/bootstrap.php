@@ -84,6 +84,27 @@ function migrate(): void {
             ['Play Responsibly','Take breaks, set limits, and keep entertainment within your means.'],
         ] as $row) $seed->execute($row);
     }
+    $pdo->exec("CREATE TABLE IF NOT EXISTS members (
+        id BIGSERIAL PRIMARY KEY, email VARCHAR(254) NOT NULL UNIQUE,
+        password_hash TEXT NOT NULL, display_name VARCHAR(40) NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), last_login_at TIMESTAMPTZ
+    )");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS member_points_ledger (
+        id BIGSERIAL PRIMARY KEY, member_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+        points INTEGER NOT NULL CHECK (points <> 0), reason VARCHAR(80) NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )");
+    $pdo->exec("CREATE INDEX IF NOT EXISTS member_points_member_time_idx ON member_points_ledger (member_id, created_at DESC)");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS daily_checkins (
+        id BIGSERIAL PRIMARY KEY, member_id BIGINT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+        checkin_date DATE NOT NULL DEFAULT CURRENT_DATE, points INTEGER NOT NULL CHECK (points > 0),
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), UNIQUE(member_id, checkin_date)
+    )");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS member_login_attempts (
+        id BIGSERIAL PRIMARY KEY, ip_hash CHAR(64) NOT NULL, attempted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )");
+    $pdo->exec("CREATE INDEX IF NOT EXISTS member_login_ip_time_idx ON member_login_attempts (ip_hash, attempted_at)");
+    $pdo->exec("DELETE FROM member_login_attempts WHERE attempted_at < NOW() - INTERVAL '30 days'");
     $done = true;
 }
 
