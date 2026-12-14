@@ -25,6 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($admin && password_verify($password, $admin['password_hash'])) {
             $pdo->prepare("DELETE FROM login_attempts WHERE ip_hash = ?")->execute([$ipHash]);
             session_regenerate_id(true);
+            unset($_SESSION['member_id'], $_SESSION['member_email'], $_SESSION['member_name']);
             $_SESSION['admin_id'] = (int)$admin['id'];
             $_SESSION['admin_email'] = $admin['email'];
             $_SESSION['csrf'] = bin2hex(random_bytes(32));
