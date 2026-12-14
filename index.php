@@ -24,7 +24,7 @@ $icons=['home'=>'⌂','rewards'=>'🎁','wallet'=>'₱','games'=>'🎮','account
 </head><body class="nova-app">
 <header class="app-header">
 <a class="app-brand" href="/"><span class="app-logo">N</span><span>NOVA<span>PLAY</span></span></a>
-<div class="header-tools"><span class="balance-pill"><b>₱</b> 0.00 <small>↻</small></span><a class="deposit-cta" href="/?page=wallet">Deposit</a><button class="chat-btn" type="button" aria-label="Support information" data-info="Support chat is not connected yet. Please use the operator contact details on the website.">•••</button></div>
+<div class="header-tools"><span class="balance-pill"><b>★</b> 0 pts</span><a class="deposit-cta" href="/?page=wallet">Wallet</a><button class="chat-btn" type="button" aria-label="Support information" data-info="Support chat is not connected yet. Please use the operator contact details on the website.">•••</button></div>
 </header>
 <main class="app-main">
 <?php if (!$dbReady): ?><section class="app-panel"><h1>Temporarily unavailable</h1><p>Nova Play could not connect to its catalogue database. Please try again later.</p></section>
