@@ -76,6 +76,29 @@ function migrate(): void {
             ['Ocean Match','Puzzle','A relaxing match-style puzzle experience.','Puzzle'],
         ] as $row) $seed->execute($row);
     }
+    // Add clearly labelled catalogue previews without duplicating existing titles.
+    $cataloguePreviews = [
+        ['Skybound Isles','Adventure','Illustrative catalogue preview: explore floating islands and discover hidden paths.','Preview'],
+        ['Pixel Rally','Arcade','Illustrative catalogue preview: a quick reflex and racing challenge.','Preview'],
+        ['Jungle Sprint','Arcade','Illustrative catalogue preview: run, dodge and collect jungle treasures.','Preview'],
+        ['Crystal Merge','Puzzle','Illustrative catalogue preview: combine matching crystals to solve levels.','Preview'],
+        ['Word Garden','Puzzle','Illustrative catalogue preview: a relaxing word puzzle challenge.','Preview'],
+        ['Orbit Builder','Strategy','Illustrative catalogue preview: plan routes and build a tiny space network.','Preview'],
+        ['Castle Tactics','Strategy','Illustrative catalogue preview: a turn-based fantasy tactics concept.','Preview'],
+        ['Ocean Explorer','Adventure','Illustrative catalogue preview: discover reefs and hidden underwater places.','Preview'],
+        ['Fruit Frenzy','Casual','Illustrative catalogue preview: a colorful matching challenge.','Preview'],
+        ['Block Studio','Puzzle','Illustrative catalogue preview: fit shapes together and clear the board.','Preview'],
+        ['Goal Rush','Sports','Illustrative catalogue preview: a casual football skill challenge.','Preview'],
+        ['Street Hoops','Sports','Illustrative catalogue preview: practise timing and shoot hoops.','Preview'],
+        ['Mahjong Garden','Puzzle','Illustrative catalogue preview: a tile-matching puzzle.','Preview'],
+        ['Card Masters','Card','Illustrative catalogue preview: a casual strategy card concept.','Preview'],
+        ['Mystic Library','Adventure','Illustrative catalogue preview: solve clues in a magical library.','Preview'],
+        ['Neon Runner','Arcade','Illustrative catalogue preview: dodge obstacles in a neon city.','Preview'],
+        ['Bubble Harbor','Casual','Illustrative catalogue preview: a simple color-matching game concept.','Preview'],
+        ['Star Pilot','Arcade','Illustrative catalogue preview: guide a ship through a starfield.','Preview'],
+    ];
+    $addPreview = $pdo->prepare("INSERT INTO games (title, category, description, tag) SELECT ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM games WHERE LOWER(title) = LOWER(?))");
+    foreach ($cataloguePreviews as $row) $addPreview->execute([$row[0], $row[1], $row[2], $row[3], $row[0]]);
     if ((int)$pdo->query("SELECT COUNT(*) FROM promotions")->fetchColumn() === 0) {
         $seed = $pdo->prepare("INSERT INTO promotions (title, body) VALUES (?, ?)");
         foreach ([
