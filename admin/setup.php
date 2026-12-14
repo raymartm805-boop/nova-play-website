@@ -36,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $newAdminId = (int)$stmt->fetchColumn();
             $pdo->commit();
             session_regenerate_id(true);
+            unset($_SESSION['member_id'], $_SESSION['member_email'], $_SESSION['member_name']);
             $_SESSION['admin_id'] = $newAdminId;
             $_SESSION['admin_email'] = $email;
             $_SESSION['csrf'] = bin2hex(random_bytes(32));
