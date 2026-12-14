@@ -87,6 +87,7 @@
     if (empty) empty.hidden = visible !== 0;
   }
   search?.addEventListener('input', filterGames);
+  filterGames();
   $$('[data-filter]').forEach(button => button.addEventListener('click', () => {
     selectedCategory = button.dataset.filter || 'All';
     $$('[data-filter]').forEach(item => {
