@@ -109,7 +109,7 @@
       name + ' — Preview'
     );
   }
-  $('[data-game-open]').forEach(card => {
+  $$('[data-game-open]').forEach(card => {
     card.addEventListener('click', () => showGameDetails(card));
     card.addEventListener('keydown', event => {
       if ((event.key === 'Enter' || event.key === ' ') && event.target === card) {
