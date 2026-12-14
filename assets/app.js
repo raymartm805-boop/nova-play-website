@@ -98,6 +98,27 @@
     filterGames();
   }));
 
+  // Clickable catalogue previews. This opens details, not a provider game session.
+  function showGameDetails(card) {
+    if (!card) return;
+    const name = card.dataset.gameName || 'Game preview';
+    const category = card.dataset.gameCategory || 'Catalogue';
+    const description = card.dataset.gameDescription || 'Catalogue information is not available.';
+    openInfo(
+      category + ' • ' + description + '\n\nThis is a catalogue preview only. The official Playtime provider is not connected, so this title cannot launch yet. No deposit or payment is required to view this information.',
+      name + ' — Preview'
+    );
+  }
+  $('[data-game-open]').forEach(card => {
+    card.addEventListener('click', () => showGameDetails(card));
+    card.addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && event.target === card) {
+        event.preventDefault();
+        showGameDetails(card);
+      }
+    });
+  });
+
   // Keep the active bottom-navigation item explicit for assistive technology.
   $$('.bottom-nav a.active').forEach(link => link.setAttribute('aria-current', 'page'));
 })();
