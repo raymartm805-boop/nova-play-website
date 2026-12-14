@@ -140,3 +140,51 @@ footer{border-color:#3d3323}
 .info-modal{position:fixed;inset:0;z-index:20;background:#000b;display:grid;place-items:center;padding:20px}.info-modal[hidden]{display:none}.info-dialog{position:relative;width:min(420px,100%);padding:26px;border-radius:20px;background:#292d36;border:1px solid #686d77}.info-dialog h2{font-size:22px}.info-dialog p{color:#d1d4dc;line-height:1.6;font-size:14px}.close-info{position:absolute;right:12px;top:8px;background:none;border:0;color:white;font-size:28px}
 @media(min-width:760px){.app-main{max-width:620px}.bottom-nav{left:calc(50% - 310px);right:calc(50% - 310px);border-radius:22px 22px 0 0}.app-header{padding-left:max(22px,calc((100% - 620px)/2));padding-right:max(22px,calc((100% - 620px)/2))}}
 @media(max-width:390px){.app-header{padding:0 12px}.app-brand{font-size:18px}.balance-pill{font-size:12px;padding:7px}.deposit-cta{padding:10px 12px;font-size:12px}.chat-btn{width:37px;height:37px}.payment-methods{gap:5px}.payment-methods button{font-size:10px}.amount-grid button{font-size:16px}.feature-art{height:96px}}
+
+
+/* Desktop/tablet layout refinement and clear catalogue-only status */
+.app-main{width:min(100% - 36px,1080px);max-width:1080px}
+.app-header{padding-left:max(22px,calc((100% - 1080px)/2));padding-right:max(22px,calc((100% - 1080px)/2))}
+.promo-banner{margin:22px 0 24px;min-height:250px;padding:34px 38px}
+.app-section{padding:26px 0 12px}
+.promo-strip{padding:0;gap:14px}
+.strip-card{min-height:104px;padding:16px}
+.game-row{gap:14px}
+.mini-game{height:112px;padding:14px}
+.feature-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.feature-game{padding:12px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.feature-game:hover{transform:translateY(-3px);border-color:#e5c64f;box-shadow:0 12px 28px #0005}
+.feature-art{height:150px;position:relative;isolation:isolate}
+.feature-art:before,.feature-art:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(1px)}
+.feature-art:before{width:125px;height:125px;right:-24px;top:-32px;background:#f2d16a22}
+.feature-art:after{width:80px;height:80px;left:-20px;bottom:-30px;background:#ffffff12}
+.feature-game strong{font-size:14px;line-height:1.35}
+.feature-game small{font-size:11px}
+.hot-tag{letter-spacing:.5px}
+.game-info-button{cursor:pointer;min-height:36px}
+.category-chip,.deposit-cta,.gold-button,.chat-btn,.wallet-tabs button,.payment-methods button,.amount-grid button{cursor:pointer}
+.bottom-nav{max-width:1080px;left:50%;right:auto;width:min(100%,1080px);transform:translateX(-50%)}
+@media(max-width:900px){
+ .app-main{width:min(100% - 32px,760px);max-width:760px}
+ .app-header{padding-left:18px;padding-right:18px}
+ .feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bottom-nav{width:100%;max-width:760px}
+}
+@media(max-width:600px){
+ .app-main{width:100%;max-width:520px}
+ .app-section{padding:22px 18px 8px}
+ .promo-banner{margin:14px 14px 18px;padding:22px;min-height:205px}
+ .promo-strip{padding:0 14px;gap:8px}
+ .strip-card{padding:10px;min-height:92px}
+ .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .feature-art{height:112px}
+ .bottom-nav{width:100%;max-width:520px}
+}
+@media(max-width:360px){
+ .app-brand{font-size:16px}
+ .balance-pill{display:none}
+ .promo-banner{padding:18px}
+ .banner-orb{width:82px;height:82px;font-size:52px}
+ .strip-card span{display:none}
+ .feature-art{height:96px}
+}
