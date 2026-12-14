@@ -22,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([$email,password_hash($password,PASSWORD_DEFAULT),$name]);
             $id = (int)$stmt->fetchColumn();
             session_regenerate_id(true);
+            unset($_SESSION['admin_id'], $_SESSION['admin_email']);
             $_SESSION['member_id'] = $id;
             $_SESSION['member_email'] = $email;
             $_SESSION['csrf'] = bin2hex(random_bytes(32));
@@ -42,6 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->prepare('DELETE FROM member_login_attempts WHERE ip_hash=?')->execute([$ipHash]);
             $pdo->prepare('UPDATE members SET last_login_at=NOW() WHERE id=?')->execute([$member['id']]);
             session_regenerate_id(true);
+            unset($_SESSION['admin_id'], $_SESSION['admin_email']);
             $_SESSION['member_id']=(int)$member['id']; $_SESSION['member_email']=$member['email'];
             $_SESSION['member_name']=$member['display_name']; $_SESSION['csrf']=bin2hex(random_bytes(32));
             member_redirect();
@@ -51,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             member_redirect();
         } elseif ($action === 'checkin' && member_logged_in()) {
             $pdo->beginTransaction();
-            $stmt=$pdo->prepare('INSERT INTO daily_checkins (member_id,checkin_date,points) VALUES (?,CURRENT_DATE,10) ON CONFLICT (member_id,checkin_date) DO NOTHING RETURNING id');
+            $stmt=$pdo->prepare('INSERT INTO daily_checkins (member_id,checkin_date,points) VALUES (?,(NOW() AT TIME ZONE 'Asia/Manila')::date,10) ON CONFLICT (member_id,checkin_date) DO NOTHING RETURNING id');
             $stmt->execute([(int)$_SESSION['member_id']]);
             if ($stmt->fetchColumn()) {
                 $pdo->prepare("INSERT INTO member_points_ledger (member_id,points,reason) VALUES (?,10,'Daily check-in')")->execute([(int)$_SESSION['member_id']]);
@@ -70,7 +72,7 @@ if (member_logged_in()) {
     if (!$member) { unset($_SESSION['member_id'],$_SESSION['member_email'],$_SESSION['member_name']); }
     else {
         $stmt=$pdo->prepare('SELECT COALESCE(SUM(points),0) FROM member_points_ledger WHERE member_id=?'); $stmt->execute([$member['id']]); $points=(int)$stmt->fetchColumn();
-        $stmt=$pdo->prepare('SELECT EXISTS(SELECT 1 FROM daily_checkins WHERE member_id=? AND checkin_date=CURRENT_DATE)'); $stmt->execute([$member['id']]); $checkedIn=(bool)$stmt->fetchColumn();
+        $stmt=$pdo->prepare('SELECT EXISTS(SELECT 1 FROM daily_checkins WHERE member_id=? AND checkin_date=(NOW() AT TIME ZONE 'Asia/Manila')::date)'); $stmt->execute([$member['id']]); $checkedIn=(bool)$stmt->fetchColumn();
         $stmt=$pdo->prepare('SELECT points,reason,created_at FROM member_points_ledger WHERE member_id=? ORDER BY id DESC LIMIT 30'); $stmt->execute([$member['id']]); $history=$stmt->fetchAll();
     }
 }
